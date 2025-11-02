@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<!-- Step 1: Starting with the HTML5 DOCTYPE declaration as required by the assignment -->
+<html lang="en">
+<!-- Step 2: Added lang="en" attribute to specify the page language (important for accessibility) -->
+
+<head>
+    <!-- Step 3: Setting up the head section with metadata -->
+    <meta charset="UTF-8">
+    <!-- Step 4: Character encoding meta tag - ensures special characters display correctly -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Step 5: Viewport meta tag for responsive design on mobile devices -->
+    <title>The HTML Pizza Company - Order Your Pizza</title>
+    <!-- Step 6: Page title that appears in the browser tab -->
+    
+    <style>
+        /* Step 7: Adding CSS styling inside the head section to make the form look professional */
+        /* Step 7a: Using CSS variables for consistent colors throughout the page */
+        :root {
+            --color-primary: #d32f2f;
+            --color-primary-dark: #b71c1c;
+            --color-background: #fafafa;
+            --color-surface: #ffffff;
+            --color-text: #212121;
+            --color-text-secondary: #757575;
+            --color-border: #e0e0e0;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* Step 7b: Reset default browser styles for consistency */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Step 7c: Setting up base body styles */
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-background);
+        }
+
+        /* Step 7d: Styling the header section */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Step 7e: Main content area styling */
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Step 7f: Introduction section with the pizza image */
+        .intro-section {
+            background-color: var(--color-surface);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .intro-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: block;
+        }
+
+        /* Step 7g: Form container styling */
+        .order-form {
+            background-color: var(--color-surface);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Step 7h: Fieldset styling to group related form controls */
+        fieldset {
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        legend {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            padding: 0 0.5rem;
+        }
+
+        /* Step 7i: Form group spacing */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Step 7j: Label styling for accessibility */
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        /* Step 7k: Input field styling for text, email, number, date, time, select, and textarea */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: var(--font-family);
+            transition: border-color 0.3s;
+        }
+
+        /* Step 7l: Focus state for better user experience */
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        /* Step 7m: Textarea specific styling */
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Step 7n: Radio and checkbox group layouts */
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Step 7o: Radio and checkbox input styling */
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 1.2rem;
+            height: 1.2rem;
+            cursor: pointer;
+        }
+
+        .radio-option label,
+        .checkbox-option label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        /* Step 7p: Range input styling for sliders */
+        input[type="range"] {
+            width: 100%;
+            margin: 0.5rem 0;
+        }
+
+        .range-value {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background-color: var(--color-primary);
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+
+        /* Step 7q: Color picker input styling */
+        input[type="color"] {
+            width: 60px;
+            height: 40px;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Step 7r: Button group and button styling */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        button {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        /* Step 7s: Submit button styling */
+        button[type="submit"] {
+            background-color: var(--color-primary);
+            color: white;
+            flex: 1;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Step 7t: Reset button styling */
+        button[type="reset"] {
+            background-color: #757575;
+            color: white;
+            flex: 0.5;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #616161;
+        }
+
+        /* Step 7u: Footer styling */
+        footer {
+            background-color: var(--color-text);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Step 7v: Small helper text styling */
+        .small-text {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Step 7w: Responsive design for mobile devices */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .intro-section,
+            .order-form {
+                padding: 1.5rem;
+            }
+
+            fieldset {
+                padding: 1rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button[type="reset"] {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Step 8: Creating the main page structure using semantic HTML5 elements -->
+    
+    <!-- Step 8a: Header section - contains the page title and tagline -->
+    <header>
+        <h1>🍕 The HTML Pizza Company</h1>
+        <p>Freshly baked pizzas delivered to your door!</p>
+    </header>
+
+    <!-- Step 8b: Main content area - contains the introduction and order form -->
+    <main>
+        
+        <!-- Step 9: Introduction section with an image and welcome text -->
+        <section class="intro-section">
+            <h2>Welcome to The HTML Pizza Company!</h2>
+            <p>
+                At The HTML Pizza Company, we craft delicious pizzas using the finest ingredients and a whole lot of love. 
+                Whether you're craving a classic Margherita or want to build your own masterpiece, we've got you covered!
+            </p>
+            
+            <!-- Step 10: Adding an image element with proper alt text (Assignment requirement) -->
+            <!-- Using a pizza image from Unsplash - this is a .jpg file which is appropriate for photographs -->
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&h=500&fit=crop" 
+                 alt="Delicious pizza with fresh toppings including tomatoes, basil, and melted cheese on a wooden board">
+            
+            <p>
+                Fill out the form below to place your order. Our team will prepare your pizza with care and deliver it 
+                hot and fresh right to your doorstep!
+            </p>
+        </section>
+
+        <!-- Step 11: Creating the order form with action and method attributes -->
+        <!-- The form will submit to process-order.php using POST method -->
+        <form class="order-form" action="process-order.php" method="POST">
+            
+            <!-- Step 12: First fieldset - Customer Information -->
+            <!-- Using fieldset to group related form controls as required by the assignment -->
+            <fieldset>
+                <legend>Customer Information</legend>
+                <!-- Legend describes the fieldset content -->
+                
+                <!-- Step 12a: Full name input - using text type with required attribute -->
+                <div class="form-group">
+                    <label for="customer-name">Full Name: *</label>
+                    <!-- Label is associated with input using "for" attribute matching the input's "id" -->
+                    <input type="text" id="customer-name" name="customer-name" required>
+                    <!-- Required attribute makes this a mandatory field -->
+                </div>
+
+                <!-- Step 12b: Email input - using email type for built-in validation -->
+                <div class="form-group">
+                    <label for="customer-email">Email Address: *</label>
+                    <input type="email" id="customer-email" name="customer-email" required>
+                    <!-- Email type automatically validates email format -->
+                    <span class="small-text">We'll send your order confirmation here</span>
+                </div>
+
+                <!-- Step 12c: Phone number input - using tel type with pattern for validation -->
+                <div class="form-group">
+                    <label for="customer-phone">Phone Number: *</label>
+                    <input type="tel" id="customer-phone" name="customer-phone" 
+                           pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="123-456-7890" required>
+                    <!-- Pattern attribute enforces specific phone number format -->
+                    <span class="small-text">Format: 123-456-7890</span>
+                </div>
+
+                <!-- Step 12d: Delivery address - using textarea for multi-line input -->
+                <div class="form-group">
+                    <label for="customer-address">Delivery Address:</label>
+                    <textarea id="customer-address" name="customer-address" 
+                              placeholder="Enter your complete address for delivery"></textarea>
+                    <!-- Textarea allows customers to enter complete addresses with multiple lines -->
+                </div>
+            </fieldset>
+
+            <!-- Step 13: Second fieldset - Pizza Details -->
+            <fieldset>
+                <legend>Pizza Details</legend>
+                
+                <!-- Step 13a: Number of pizzas - using number input type with min/max -->
+                <div class="form-group">
+                    <label for="pizza-quantity">Number of Pizzas: *</label>
+                    <input type="number" id="pizza-quantity" name="pizza-quantity" 
+                           min="1" max="20" value="1" required>
+                    <!-- Number type provides spinner controls and validates numeric input -->
+                    <!-- Min and max attributes limit the range of acceptable values -->
+                </div>
+
+                <!-- Step 13b: Pizza size - using select dropdown with optgroup -->
+                <div class="form-group">
+                    <label for="pizza-size">Pizza Size: *</label>
+                    <select id="pizza-size" name="pizza-size" required>
+                        <!-- Select menu provides a dropdown list of options -->
+                        <option value="">-- Select Size --</option>
+                        <!-- Default empty option prompts user to make a selection -->
+                        
+                        <!-- Step 13c: Using optgroup to organize options by category -->
+                        <optgroup label="Personal">
+                            <option value="small-6">Small (6 slices) - $9.99</option>
+                        </optgroup>
+                        <optgroup label="Family Size">
+                            <option value="medium-8">Medium (8 slices) - $14.99</option>
+                            <option value="large-10">Large (10 slices) - $18.99</option>
+                        </optgroup>
+                        <optgroup label="Party Size">
+                            <option value="xlarge-12">X-Large (12 slices) - $22.99</option>
+                            <option value="party-16">Party (16 slices) - $29.99</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Step 13d: Pizza shape - using radio buttons for exclusive selection -->
+                <div class="form-group">
+                    <label>Pizza Shape: *</label>
+                    <div class="radio-group">
+                        <!-- Radio buttons allow only one selection from the group -->
+                        <div class="radio-option">
+                            <input type="radio" id="shape-round" name="pizza-shape" value="round" checked>
+                            <!-- "checked" attribute sets this as the default selection -->
+                            <!-- All radio buttons share the same "name" to create a group -->
+                            <label for="shape-round">Round (Classic)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="shape-square" name="pizza-shape" value="square">
+                            <label for="shape-square">Square (Sicilian Style)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 13e: Crust type - another radio button group with more options -->
+                <div class="form-group">
+                    <label>Crust Type: *</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="crust-thin" name="crust-type" value="thin" checked>
+                            <label for="crust-thin">Thin & Crispy</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="crust-regular" name="crust-type" value="regular">
+                            <label for="crust-regular">Regular Hand-Tossed</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="crust-deep" name="crust-type" value="deep">
+                            <label for="crust-deep">Deep Dish</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="crust-stuffed" name="crust-type" value="stuffed">
+                            <label for="crust-stuffed">Stuffed Crust (+$3.00)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="crust-gluten-free" name="crust-type" value="gluten-free">
+                            <label for="crust-gluten-free">Gluten-Free (+$2.50)</label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Step 14: Third fieldset - Toppings Selection -->
+            <fieldset>
+                <legend>Select Your Toppings</legend>
+                
+                <!-- Step 14a: Cheese options - using checkboxes for multiple selections -->
+                <div class="form-group">
+                    <label>Cheese Options:</label>
+                    <div class="checkbox-group">
+                        <!-- Checkboxes allow multiple selections unlike radio buttons -->
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="cheese-mozzarella" name="toppings[]" value="mozzarella" checked>
+                            <!-- Using array notation name="toppings[]" to submit multiple values -->
+                            <label for="cheese-mozzarella">Mozzarella (Included)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="cheese-extra" name="toppings[]" value="extra-cheese">
+                            <label for="cheese-extra">Extra Cheese (+$2.00)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="cheese-parmesan" name="toppings[]" value="parmesan">
+                            <label for="cheese-parmesan">Parmesan (+$1.50)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="cheese-feta" name="toppings[]" value="feta">
+                            <label for="cheese-feta">Feta (+$2.00)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 14b: Meat toppings checkbox group -->
+                <div class="form-group">
+                    <label>Meat Toppings:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="meat-pepperoni" name="toppings[]" value="pepperoni">
+                            <label for="meat-pepperoni">Pepperoni (+$1.50)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="meat-sausage" name="toppings[]" value="sausage">
+                            <label for="meat-sausage">Italian Sausage (+$1.50)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="meat-bacon" name="toppings[]" value="bacon">
+                            <label for="meat-bacon">Bacon (+$1.75)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="meat-ham" name="toppings[]" value="ham">
+                            <label for="meat-ham">Ham (+$1.50)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="meat-chicken" name="toppings[]" value="chicken">
+                            <label for="meat-chicken">Grilled Chicken (+$2.00)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 14c: Vegetable toppings checkbox group -->
+                <div class="form-group">
+                    <label>Vegetable Toppings:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="veg-mushrooms" name="toppings[]" value="mushrooms">
+                            <label for="veg-mushrooms">Mushrooms (+$1.00)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="veg-onions" name="toppings[]" value="onions">
+                            <label for="veg-onions">Onions (+$0.75)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="veg-peppers" name="toppings[]" value="peppers">
+                            <label for="veg-peppers">Bell Peppers (+$1.00)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="veg-olives" name="toppings[]" value="olives">
+                            <label for="veg-olives">Black Olives (+$1.00)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="veg-tomatoes" name="toppings[]" value="tomatoes">
+                            <label for="veg-tomatoes">Fresh Tomatoes (+$1.00)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="veg-spinach" name="toppings[]" value="spinach">
+                            <label for="veg-spinach">Spinach (+$1.00)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="veg-jalapenos" name="toppings[]" value="jalapenos">
+                            <label for="veg-jalapenos">Jalapeños (+$0.75)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="veg-pineapple" name="toppings[]" value="pineapple">
+                            <label for="veg-pineapple">Pineapple (+$1.25)</label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Step 15: Fourth fieldset - Additional Customization Options -->
+            <fieldset>
+                <legend>Additional Customization</legend>
+                
+                <!-- Step 15a: Sauce amount - using range input type (slider) -->
+                <div class="form-group">
+                    <label for="sauce-amount">Sauce Amount:</label>
+                    <input type="range" id="sauce-amount" name="sauce-amount" 
+                           min="0" max="100" value="50" 
+                           oninput="document.getElementById('sauce-value').textContent = this.value + '%'">
+                    <!-- Range input creates a slider control -->
+                    <!-- oninput event updates the display value as user moves the slider -->
+                    <span class="range-value" id="sauce-value">50%</span>
+                    <span class="small-text">Adjust from light to extra sauce</span>
+                </div>
+
+                <!-- Step 15b: Baking level - another range input with custom value display -->
+                <div class="form-group">
+                    <label for="baking-level">Baking Level:</label>
+                    <input type="range" id="baking-level" name="baking-level" 
+                           min="1" max="5" value="3" 
+                           oninput="document.getElementById('baking-value').textContent = ['', 'Light', 'Normal', 'Well Done', 'Extra Crispy', 'Charred'][this.value]">
+                    <!-- Using an array to map numeric values to descriptive text -->
+                    <span class="range-value" id="baking-value">Normal</span>
+                </div>
+
+                <!-- Step 15c: Box color preference - using color input type -->
+                <div class="form-group">
+                    <label for="pizza-box-color">Pizza Box Color Preference:</label>
+                    <input type="color" id="pizza-box-color" name="pizza-box-color" value="#d32f2f">
+                    <!-- Color input provides a color picker interface -->
+                    <span class="small-text">Choose your favorite color for the box (subject to availability)</span>
+                </div>
+
+                <!-- Step 15d: Special instructions - textarea for additional notes -->
+                <div class="form-group">
+                    <label for="special-instructions">Special Instructions:</label>
+                    <textarea id="special-instructions" name="special-instructions" 
+                              placeholder="Any allergies, special requests, or delivery instructions?"></textarea>
+                </div>
+            </fieldset>
+
+            <!-- Step 16: Fifth fieldset - Order Type and Scheduling -->
+            <fieldset>
+                <legend>Order Type</legend>
+                
+                <!-- Step 16a: Delivery method - radio buttons for exclusive selection -->
+                <div class="form-group">
+                    <label>How would you like to receive your order? *</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="order-delivery" name="order-type" value="delivery" checked>
+                            <label for="order-delivery">🚗 Delivery (30-45 minutes)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="order-pickup" name="order-type" value="pickup">
+                            <label for="order-pickup">🏃 Pickup (15-20 minutes)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="order-dinein" name="order-type" value="dine-in">
+                            <label for="order-dinein">🍽️ Dine-In</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 16b: Preferred date - using date input type -->
+                <div class="form-group">
+                    <label for="preferred-date">Preferred Delivery/Pickup Date: *</label>
+                    <input type="date" id="preferred-date" name="preferred-date" required>
+                    <!-- Date input provides a calendar picker interface -->
+                </div>
+
+                <!-- Step 16c: Preferred time - using time input type -->
+                <div class="form-group">
+                    <label for="preferred-time">Preferred Time: *</label>
+                    <input type="time" id="preferred-time" name="preferred-time" required>
+                    <!-- Time input provides a time picker interface -->
+                    <span class="small-text">We're open 11:00 AM - 11:00 PM daily</span>
+                </div>
+            </fieldset>
+
+            <!-- Step 17: Form submission buttons -->
+            <div class="button-group">
+                <button type="submit">Place Order 🍕</button>
+                <!-- Submit button sends the form data to the server -->
+                <button type="reset">Clear Form</button>
+                <!-- Reset button clears all form inputs back to their default values -->
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Step 18: Footer section - completing the page structure -->
+    <footer>
+        <p>&copy; 2025 The HTML Pizza Company. All rights reserved.</p>
+        <p>📞 Call us: 1-800-HTML-PIE | 📧 Email: orders@htmlpizza.com</p>
+        <p>Made with ❤️ and fresh ingredients</p>
+    </footer>
+
+</body>
+</html>
